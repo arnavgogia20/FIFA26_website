@@ -1,0 +1,92 @@
+/* App-specific styles */
+
+/* Ensure smooth transitions between sections */
+section {
+  will-change: transform, opacity;
+}
+
+/* Globe 3D transforms */
+.globe-container {
+  perspective: 1000px;
+}
+
+/* Light beam animations */
+.light-beam {
+  position: absolute;
+  width: 2px;
+  height: 150%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 255, 133, 0.4) 20%,
+    rgba(0, 255, 133, 0.2) 50%,
+    rgba(0, 255, 133, 0.4) 80%,
+    transparent 100%
+  );
+  filter: blur(1px);
+  animation: beam-sway 4s ease-in-out infinite;
+}
+
+@keyframes beam-sway {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translateX(-30px) rotate(12deg);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translateX(30px) rotate(-12deg);
+  }
+}
+
+/* Card hover effects */
+.card-host-city {
+  transform-origin: center;
+}
+
+/* Match card transitions */
+.match-card {
+  transition: all 0.3s ease;
+}
+
+/* Button interactions */
+.btn-primary:active,
+.btn-outline:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Responsive typography adjustments */
+@media (max-width: 640px) {
+  .heading-display {
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .globe {
+    animation: none !important;
+  }
+  
+  .light-beam {
+    animation: none !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .text-text-secondary {
+    color: #F5F7FF;
+  }
+  
+  .border-text-primary\/10 {
+    border-color: rgba(245, 247, 255, 0.3);
+  }
+}
